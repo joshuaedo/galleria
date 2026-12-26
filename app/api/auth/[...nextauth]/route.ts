@@ -2,6 +2,13 @@ import type { NextAuthOptions } from "next-auth/index"
 import NextAuth from "next-auth/next"
 import GoogleProvider from "next-auth/providers/google"
 
+// Google only knows this site by its old address, which now forwards here.
+// Vercel would make NextAuth use the new one, and Google would refuse the sign-in.
+if (process.env.VERCEL) {
+  delete process.env.VERCEL
+  process.env.NEXTAUTH_URL = "https://galleria.joshuaedo.com"
+}
+
 const authOptions: NextAuthOptions = {
   session: {
     strategy: "jwt",
