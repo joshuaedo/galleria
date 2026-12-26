@@ -52,6 +52,7 @@ const Card = forwardRef<HTMLDivElement, Props>(
                   src={src}
                   height={1000}
                   width={1000}
+                  sizes="240px"
                   alt={alt}
                   style={{
                     boxShadow: isDragging

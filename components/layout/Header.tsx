@@ -49,6 +49,7 @@ export function Header() {
               target="_blank"
               rel="noreferrer"
               href={github}
+              aria-label="Code on GitHub"
               className={buttonVariants({ variant: "ghost" })}
             >
               <Icons.gitHub className="h-5 w-5" />
